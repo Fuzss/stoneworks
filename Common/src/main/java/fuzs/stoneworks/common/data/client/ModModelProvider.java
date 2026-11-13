@@ -27,6 +27,20 @@ public class ModModelProvider extends AbstractModelProvider {
             .updateTextures((TextureMapping mapping) -> {
                 mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
             });
+    private static final TexturedModel QUARTZ_COLUMN = TexturedModel.COLUMN.get(Blocks.QUARTZ_BLOCK)
+            .updateTextures((TextureMapping mapping) -> {
+                mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
+            });
+    private static final TexturedModel CUT_SANDSTONE_COLUMN = TexturedModel.COLUMN.get(Blocks.SANDSTONE)
+            .updateTextures((TextureMapping mapping) -> {
+                mapping.put(TextureSlot.SIDE, ModelLocationHelper.getBlockTexture(Blocks.CUT_SANDSTONE));
+                mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
+            });
+    private static final TexturedModel CUT_RED_SANDSTONE_COLUMN = TexturedModel.COLUMN.get(Blocks.RED_SANDSTONE)
+            .updateTextures((TextureMapping mapping) -> {
+                mapping.put(TextureSlot.SIDE, ModelLocationHelper.getBlockTexture(Blocks.CUT_RED_SANDSTONE));
+                mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
+            });
     private static final Set<BlockSetFamily> CHISELED_MOTIF_FAMILIES = Set.of(ModBlockFamilies.DIORITE,
             ModBlockFamilies.CALCITE,
             ModBlockFamilies.PRISMARINE,
@@ -39,6 +53,9 @@ public class ModModelProvider extends AbstractModelProvider {
     @Override
     public void addBlockModels(BlockModelGenerators generators) {
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.BASALT, BASALT_COLUMN);
+        BlockModelGenerators.TEXTURED_MODELS.put(Blocks.QUARTZ_BLOCK, QUARTZ_COLUMN);
+        BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_SANDSTONE, CUT_SANDSTONE_COLUMN);
+        BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_RED_SANDSTONE, CUT_RED_SANDSTONE_COLUMN);
         for (BlockSetFamily family : ModBlockFamilies.getBaseFamilies()) {
             Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> variantProviders = this.getVariantProviders(
                     family);

@@ -99,7 +99,6 @@ public final class ModBlockFamilies {
             .provideFor(ModBlockVariants.BRICKS, Blocks.QUARTZ_BRICKS)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_QUARTZ_BLOCK)
             .provideFor(ModBlockVariants.PILLAR, Blocks.QUARTZ_PILLAR);
-    private static final Set<BlockSetFamily> GENERATED_SHAPE_FAMILIES = Set.of(CALCITE, BASALT, END_STONE);
     private static final ImmutableMap<BlockSetFamily, Map<BlockSetVariant, BlockSetFamily>> ALL_FAMILIES;
 
     static {
@@ -164,29 +163,31 @@ public final class ModBlockFamilies {
         String childName = generated ? ModBlockVariants.FAMILY_NAMES.get(variant).apply(family.getBaseName()) :
                 mainBlock.key().identifier().getPath();
         BlockSetFamily.Writable childFamily = stoneFamily(mainBlock, childName);
-        boolean generateShapes =
-                generated || variant == ModBlockVariants.REGULAR && GENERATED_SHAPE_FAMILIES.contains(family);
-        if (generateShapes) {
-            childFamily.generateFor(BlockSetVariant.STAIRS)
-                    .generateFor(BlockSetVariant.SLAB)
-                    .generateFor(BlockSetVariant.WALL);
-        } else {
+        Block vanillaStairs = null;
+        Block vanillaSlab = null;
+        Block vanillaWall = null;
+        if (!generated) {
             BlockFamily vanillaFamily = BlockFamilies.getFamily(mainBlock.value());
             if (vanillaFamily != null) {
-                provideIfPresent(childFamily, BlockSetVariant.STAIRS, vanillaFamily.get(BlockFamily.Variant.STAIRS));
-                provideIfPresent(childFamily, BlockSetVariant.SLAB, vanillaFamily.get(BlockFamily.Variant.SLAB));
-                provideIfPresent(childFamily, BlockSetVariant.WALL, vanillaFamily.get(BlockFamily.Variant.WALL));
-            } else if (mainBlock.value() == Blocks.SMOOTH_STONE) {
-                childFamily.provideFor(BlockSetVariant.SLAB, Blocks.SMOOTH_STONE_SLAB);
+                vanillaStairs = vanillaFamily.get(BlockFamily.Variant.STAIRS);
+                vanillaSlab = vanillaFamily.get(BlockFamily.Variant.SLAB);
+                vanillaWall = vanillaFamily.get(BlockFamily.Variant.WALL);
+            }
+            if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
+                vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
             }
         }
-
+        provideOrGenerate(childFamily, BlockSetVariant.STAIRS, vanillaStairs);
+        provideOrGenerate(childFamily, BlockSetVariant.SLAB, vanillaSlab);
+        provideOrGenerate(childFamily, BlockSetVariant.WALL, vanillaWall);
         return childFamily;
     }
 
-    private static void provideIfPresent(BlockSetFamily.Writable family, BlockSetVariant variant, @Nullable Block block) {
+    private static void provideOrGenerate(BlockSetFamily.Writable family, BlockSetVariant variant, @Nullable Block block) {
         if (block != null) {
             family.provideFor(variant, block);
+        } else {
+            family.generateFor(variant);
         }
     }
 

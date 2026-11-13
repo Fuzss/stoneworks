@@ -1,4 +1,4 @@
-// 26.3	2026-11-12T11:54:59.81641	stoneworks-global/Model Definitions
+// 26.3	2026-11-13T11:56:08.670683	stoneworks-global/Model Definitions
 d97c867fb2ac22d79df44af806b26d6ea6260b35 assets/stoneworks/blockstates/andesite_brick_slab.json
 594cd50684b1dd32ed4934b2125912a97a219a16 assets/stoneworks/blockstates/andesite_brick_stairs.json
 bb5bd0d02eeb98914e90cd7253cb50cff622010e assets/stoneworks/blockstates/andesite_brick_wall.json
@@ -1268,10 +1268,10 @@ befd8bb9cbba94946766d3952f9cda5e023a527f assets/stoneworks/models/block/basalt_t
 29991e5ae2ea1bb9deafd9166eb0679935ed5ee4 assets/stoneworks/models/block/basalt_tile_wall_side.json
 69cb34e63de0e31d6c4cce80118a21d790c6c69a assets/stoneworks/models/block/basalt_tile_wall_side_tall.json
 b3bbe6c3f7e9959057d483a6bc63a8a04b92dc49 assets/stoneworks/models/block/basalt_tiles.json
-ceb1ecde9c46bd01625f8834273557f9d6b8e833 assets/stoneworks/models/block/basalt_wall_inventory.json
-56ab188ae69d8f4201912bab4e1221a436b65a84 assets/stoneworks/models/block/basalt_wall_post.json
-c423d6d1f85d519c28111894146afcfcd3cc43ef assets/stoneworks/models/block/basalt_wall_side.json
-91a27e29d4fe1877adc8478e4b008518c8d95e5c assets/stoneworks/models/block/basalt_wall_side_tall.json
+2ee8e65ad570d7789754a814abdddc517d7d80f5 assets/stoneworks/models/block/basalt_wall_inventory.json
+9cdf926ca520520efdfc175244000f0130320d2e assets/stoneworks/models/block/basalt_wall_post.json
+7030bb06ae9d5fa13de062f4ca7a1ce2ce716075 assets/stoneworks/models/block/basalt_wall_side.json
+cfa10bd6b022913826d12238565fdce363b83dcb assets/stoneworks/models/block/basalt_wall_side_tall.json
 23c0b1e60fccfb50b30c6f4585a84ccbd9f57681 assets/stoneworks/models/block/blackstone_paver_slab.json
 0ef18e34c0e925cc5ddc20ccb3b66a0784d1e61d assets/stoneworks/models/block/blackstone_paver_slab_top.json
 17a66ad3721b0ed932f6052521a2f4a45f31ec65 assets/stoneworks/models/block/blackstone_paver_stairs.json

@@ -1,8 +1,6 @@
 {
-  "parent": "stoneworks:block/template_wall_side_tall_column",
+  "parent": "minecraft:block/template_wall_side_tall",
   "textures": {
-    "bottom": "minecraft:block/basalt_top",
-    "side": "minecraft:block/basalt_side",
-    "top": "minecraft:block/basalt_top"
+    "wall": "minecraft:block/basalt_side"
   }
 }

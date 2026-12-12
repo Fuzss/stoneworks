@@ -8,6 +8,7 @@ import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
 import fuzs.stoneworks.common.init.ModBlockFamilies;
 import fuzs.stoneworks.common.init.ModBlockVariants;
+import fuzs.stoneworks.common.init.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
@@ -52,6 +53,10 @@ public class ModModelProvider extends AbstractModelProvider {
 
     @Override
     public void addBlockModels(BlockModelGenerators generators) {
+        // TODO check model generation
+//        generators.createTrivialCube();
+        this.createCube(generators, ModBlocks.SOUL_SANDSTONE.value());
+        this.createCube(generators, ModBlocks.BLUE_NETHER_BRICKS.value());
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.BASALT, BASALT_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.QUARTZ_BLOCK, QUARTZ_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_SANDSTONE, CUT_SANDSTONE_COLUMN);

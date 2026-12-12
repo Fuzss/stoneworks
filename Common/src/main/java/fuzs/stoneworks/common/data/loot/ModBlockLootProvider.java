@@ -6,6 +6,7 @@ import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
 import fuzs.stoneworks.common.init.ModBlockFamilies;
 import fuzs.stoneworks.common.init.ModBlockVariants;
+import fuzs.stoneworks.common.init.ModBlocks;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.block.Block;
@@ -33,6 +34,8 @@ public class ModBlockLootProvider extends AbstractBlockLootSubProvider {
 
     @Override
     public void generate() {
+        this.dropSelf(ModBlocks.SOUL_SANDSTONE.value());
+        this.dropSelf(ModBlocks.BLUE_NETHER_BRICKS.value());
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             this.generateFor(family, VARIANT_PROVIDERS);
         });

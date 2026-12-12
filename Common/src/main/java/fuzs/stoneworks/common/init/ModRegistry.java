@@ -23,6 +23,8 @@ public final class ModRegistry {
     }
 
     public static void bootstrap() {
+        ModBlocks.bootstrap();
+        ModItems.bootstrap();
         ModBlockFamilies.bootstrap();
     }
 }

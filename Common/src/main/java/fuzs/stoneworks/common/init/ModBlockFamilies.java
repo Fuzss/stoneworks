@@ -73,6 +73,10 @@ public final class ModBlockFamilies {
             "nether_brick").provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_NETHER_BRICKS)
             .provideFor(ModBlockVariants.TILES, Blocks.NETHER_BRICKS)
             .provideFor(ModBlockVariants.CRACKED_TILES, Blocks.CRACKED_NETHER_BRICKS);
+    public static final BlockSetFamily.Writable RED_NETHER_BRICK = stoneFamily(Blocks.RED_NETHER_BRICKS,
+            "red_nether_brick").provideFor(ModBlockVariants.TILES, Blocks.RED_NETHER_BRICKS);
+    public static final BlockSetFamily.Writable BLUE_NETHER_BRICK = stoneFamily(ModBlocks.BLUE_NETHER_BRICKS,
+            "blue_nether_brick").provideBlock(ModBlockVariants.TILES, ModBlocks.BLUE_NETHER_BRICKS);
     public static final BlockSetFamily.Writable END_STONE = stoneFamily(Blocks.END_STONE, "end_stone").provideFor(
             ModBlockVariants.REGULAR,
             Blocks.END_STONE).provideFor(ModBlockVariants.BRICKS, Blocks.END_STONE_BRICKS);
@@ -93,12 +97,26 @@ public final class ModBlockFamilies {
             "red_sandstone").provideFor(ModBlockVariants.REGULAR, Blocks.RED_SANDSTONE)
             .provideFor(ModBlockVariants.POLISHED, Blocks.CUT_RED_SANDSTONE)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_RED_SANDSTONE);
+    public static final BlockSetFamily.Writable SOUL_SANDSTONE = stoneFamily(ModBlocks.SOUL_SANDSTONE,
+            "soul_sandstone").provideBlock(ModBlockVariants.REGULAR, ModBlocks.SOUL_SANDSTONE);
     public static final BlockSetFamily.Writable QUARTZ = stoneFamily(Blocks.QUARTZ_BLOCK, "quartz").provideFor(
                     ModBlockVariants.REGULAR,
                     Blocks.QUARTZ_BLOCK)
             .provideFor(ModBlockVariants.BRICKS, Blocks.QUARTZ_BRICKS)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_QUARTZ_BLOCK)
             .provideFor(ModBlockVariants.PILLAR, Blocks.QUARTZ_PILLAR);
+    public static final BlockSetFamily.Writable DRIPSTONE = stoneFamily(Blocks.DRIPSTONE_BLOCK, "dripstone").provideFor(
+            ModBlockVariants.REGULAR,
+            Blocks.DRIPSTONE_BLOCK);
+    public static final BlockSetFamily.Writable SULFUR = stoneFamily(Blocks.SULFUR, "sulfur").provideFor(
+            ModBlockVariants.REGULAR,
+            Blocks.SULFUR).provideFor(ModBlockVariants.BRICKS, Blocks.SULFUR_BRICKS);
+    public static final BlockSetFamily.Writable CINNABAR = stoneFamily(Blocks.CINNABAR, "cinnabar").provideFor(
+            ModBlockVariants.REGULAR,
+            Blocks.CINNABAR).provideFor(ModBlockVariants.BRICKS, Blocks.CINNABAR_BRICKS);
+    public static final BlockSetFamily.Writable OBSIDIAN = stoneFamily(Blocks.OBSIDIAN, "obsidian").provideFor(
+            ModBlockVariants.REGULAR,
+            Blocks.OBSIDIAN);
     private static final ImmutableMap<BlockSetFamily, Map<BlockSetVariant, BlockSetFamily>> ALL_FAMILIES;
 
     static {
@@ -115,13 +133,20 @@ public final class ModBlockFamilies {
         setupFamily(BLACKSTONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(NETHERRACK, ModBlockVariants.NETHERRACK_VARIANTS, registrar);
         setupFamily(NETHER_BRICK, ModBlockVariants.NETHER_BRICK_VARIANTS, registrar);
+        setupFamily(RED_NETHER_BRICK, ModBlockVariants.NETHER_BRICK_VARIANTS, registrar);
+        setupFamily(BLUE_NETHER_BRICK, ModBlockVariants.NETHER_BRICK_VARIANTS, registrar);
         setupFamily(END_STONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(PURPUR, ModBlockVariants.VARIANTS, registrar);
         setupFamily(PRISMARINE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(DARK_PRISMARINE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(SANDSTONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(RED_SANDSTONE, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(SOUL_SANDSTONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(QUARTZ, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(DRIPSTONE, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(SULFUR, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(CINNABAR, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(OBSIDIAN, ModBlockVariants.VARIANTS, registrar);
         ALL_FAMILIES = allFamilies.build();
     }
 
@@ -177,6 +202,7 @@ public final class ModBlockFamilies {
                 vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
             }
         }
+
         provideOrGenerate(childFamily, BlockSetVariant.STAIRS, vanillaStairs);
         provideOrGenerate(childFamily, BlockSetVariant.SLAB, vanillaSlab);
         provideOrGenerate(childFamily, BlockSetVariant.WALL, vanillaWall);

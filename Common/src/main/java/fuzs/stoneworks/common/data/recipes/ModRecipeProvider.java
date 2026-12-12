@@ -6,11 +6,13 @@ import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
 import fuzs.stoneworks.common.init.ModBlockFamilies;
 import fuzs.stoneworks.common.init.ModBlockVariants;
+import fuzs.stoneworks.common.init.ModBlocks;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -91,6 +93,14 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public void buildRecipes() {
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
+                .define('N', Items.NETHER_BRICK)
+                .define('W', Items.DYE.blue())
+                .pattern("NW")
+                .pattern("WN")
+                .unlockedBy(getHasName(Items.NETHER_BRICK), this.has(Items.NETHER_BRICK))
+                .save(this.output);
+        this.twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOUL_SANDSTONE.value(), Blocks.SOUL_SAND);
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             Map<BlockSetVariant, FamilyRecipeProvider> craftingVariants = getCraftingVariants(family);
             Map<BlockSetVariant, FamilyRecipeProvider> smeltingVariants = getSmeltingVariants(family);

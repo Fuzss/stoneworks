@@ -110,6 +110,7 @@ public final class ModBlockVariants {
         // NO-OP
     }
 
+    // TODO do we even still need this?
     private static class SimpleStoneVariant extends StandaloneBlockSetVariant {
         private final UnaryOperator<String> name;
 

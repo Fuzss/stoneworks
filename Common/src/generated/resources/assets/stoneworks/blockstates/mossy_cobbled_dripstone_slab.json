@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/mossy_cobbled_dripstone_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/mossy_cobbled_dripstone"
+    },
+    "type=top": {
+      "model": "stoneworks:block/mossy_cobbled_dripstone_slab_top"
+    }
+  }
+}

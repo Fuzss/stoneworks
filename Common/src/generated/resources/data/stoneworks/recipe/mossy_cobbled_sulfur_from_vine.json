@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "mossy_cobbled_sulfur",
+  "ingredients": [
+    "stoneworks:cobbled_sulfur",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "stoneworks:mossy_cobbled_sulfur"
+  }
+}

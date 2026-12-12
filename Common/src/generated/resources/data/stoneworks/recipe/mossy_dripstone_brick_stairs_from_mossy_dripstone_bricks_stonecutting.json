@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:mossy_dripstone_bricks",
+  "result": {
+    "id": "stoneworks:mossy_dripstone_brick_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:obsidian_tiles",
+  "result": {
+    "id": "stoneworks:obsidian_tile_wall"
+  }
+}

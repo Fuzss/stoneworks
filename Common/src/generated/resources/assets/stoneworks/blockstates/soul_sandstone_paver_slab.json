@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/soul_sandstone_paver_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/soul_sandstone_pavers"
+    },
+    "type=top": {
+      "model": "stoneworks:block/soul_sandstone_paver_slab_top"
+    }
+  }
+}

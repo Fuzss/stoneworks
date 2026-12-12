@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "stoneworks:block/dripstone_pavers",
+    "side": "stoneworks:block/dripstone_pavers",
+    "top": "stoneworks:block/dripstone_pavers"
+  }
+}

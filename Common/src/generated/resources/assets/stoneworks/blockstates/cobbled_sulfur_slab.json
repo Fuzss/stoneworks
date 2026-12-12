@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/cobbled_sulfur_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/cobbled_sulfur"
+    },
+    "type=top": {
+      "model": "stoneworks:block/cobbled_sulfur_slab_top"
+    }
+  }
+}

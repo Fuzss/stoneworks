@@ -1,5 +1,5 @@
-// 26.3	2026-11-13T12:03:14.574968	stoneworks-global/Tags for minecraft:block mod id vanilla
-1e480aa47b1bc7153e72be2a29fdf105eb8a7cf6 data/minecraft/tags/block/mineable/pickaxe.json
-2304f9926513d4f257f0b0155d6b87c67a1bf2b9 data/minecraft/tags/block/slabs.json
-a8c6e0e7e7e2aeb31e38f5df29f4ec0cfeea7cc3 data/minecraft/tags/block/stairs.json
-82879a8f3b6c4bfa79f8360bcb71baa424d884b8 data/minecraft/tags/block/walls.json
+// 26.3	2026-12-13T00:36:39.155245	stoneworks-global/Tags for minecraft:block mod id vanilla
+6dbcc5eef328e5f909e0e71bee1eb19737e2795e data/minecraft/tags/block/mineable/pickaxe.json
+d5f319d07f2a70bdfbaa259e1b75c4b151de6216 data/minecraft/tags/block/slabs.json
+81b04107ecb5ffa4325312c901be79b84ba911eb data/minecraft/tags/block/stairs.json
+d91d91e30ccc96d7f8a8575401fe860033d3eb00 data/minecraft/tags/block/walls.json

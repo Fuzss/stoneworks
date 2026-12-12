@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:cinnabar_plates",
+  "result": {
+    "id": "stoneworks:cinnabar_plate_stairs"
+  }
+}

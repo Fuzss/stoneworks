@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/mossy_cobbled_sulfur_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/mossy_cobbled_sulfur"
+    },
+    "type=top": {
+      "model": "stoneworks:block/mossy_cobbled_sulfur_slab_top"
+    }
+  }
+}

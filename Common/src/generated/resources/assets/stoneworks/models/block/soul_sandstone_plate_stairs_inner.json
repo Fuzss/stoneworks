@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "stoneworks:block/soul_sandstone_plates",
+    "side": "stoneworks:block/soul_sandstone_plates",
+    "top": "stoneworks:block/soul_sandstone_plates"
+  }
+}

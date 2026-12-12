@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:sulfur_plates",
+  "result": {
+    "count": 2,
+    "id": "stoneworks:sulfur_plate_slab"
+  }
+}

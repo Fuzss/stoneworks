@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "stoneworks:block/cinnabar_plates",
+    "side": "stoneworks:block/cinnabar_plates",
+    "top": "stoneworks:block/cinnabar_plates"
+  }
+}

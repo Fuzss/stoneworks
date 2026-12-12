@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cinnabar_shingles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneworks:cinnabar_shingles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stoneworks:cinnabar_shingle_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cinnabar_shingles"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneworks:cinnabar_shingle_slab"
+    ]
+  }
+}

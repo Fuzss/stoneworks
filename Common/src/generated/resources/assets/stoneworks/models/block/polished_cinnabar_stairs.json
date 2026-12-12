@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "stoneworks:block/polished_cinnabar",
+    "side": "stoneworks:block/polished_cinnabar",
+    "top": "stoneworks:block/polished_cinnabar"
+  }
+}

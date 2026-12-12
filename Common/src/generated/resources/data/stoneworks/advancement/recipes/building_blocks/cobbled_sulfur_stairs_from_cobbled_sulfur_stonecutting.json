@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cobbled_sulfur": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneworks:cobbled_sulfur"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stoneworks:cobbled_sulfur_stairs_from_cobbled_sulfur_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cobbled_sulfur"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneworks:cobbled_sulfur_stairs_from_cobbled_sulfur_stonecutting"
+    ]
+  }
+}

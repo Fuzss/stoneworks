@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:polished_obsidian",
+  "result": {
+    "id": "stoneworks:polished_obsidian_stairs"
+  }
+}

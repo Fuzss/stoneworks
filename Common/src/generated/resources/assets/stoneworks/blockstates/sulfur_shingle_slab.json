@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/sulfur_shingle_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/sulfur_shingles"
+    },
+    "type=top": {
+      "model": "stoneworks:block/sulfur_shingle_slab_top"
+    }
+  }
+}

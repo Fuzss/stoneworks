@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:mossy_cobbled_sulfur",
+  "result": {
+    "count": 2,
+    "id": "stoneworks:mossy_cobbled_sulfur_slab"
+  }
+}

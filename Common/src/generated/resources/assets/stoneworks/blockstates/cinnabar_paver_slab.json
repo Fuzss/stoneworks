@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/cinnabar_paver_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/cinnabar_pavers"
+    },
+    "type=top": {
+      "model": "stoneworks:block/cinnabar_paver_slab_top"
+    }
+  }
+}

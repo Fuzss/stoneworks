@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:obsidian_shingles",
+  "result": {
+    "id": "stoneworks:obsidian_shingle_wall"
+  }
+}

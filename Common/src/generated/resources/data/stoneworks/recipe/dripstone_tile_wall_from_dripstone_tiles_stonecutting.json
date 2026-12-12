@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:dripstone_tiles",
+  "result": {
+    "id": "stoneworks:dripstone_tile_wall"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "mossy_obsidian_bricks",
+  "ingredients": [
+    "stoneworks:obsidian_bricks",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "stoneworks:mossy_obsidian_bricks"
+  }
+}

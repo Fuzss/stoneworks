@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:sulfur_pavers",
+  "result": {
+    "id": "stoneworks:sulfur_paver_stairs"
+  }
+}

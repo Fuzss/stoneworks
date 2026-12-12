@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/soul_sandstone_tile_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/soul_sandstone_tiles"
+    },
+    "type=top": {
+      "model": "stoneworks:block/soul_sandstone_tile_slab_top"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mossy_cobbled_cinnabar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "stoneworks:mossy_cobbled_cinnabar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "stoneworks:mossy_cobbled_cinnabar_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mossy_cobbled_cinnabar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stoneworks:mossy_cobbled_cinnabar_stairs"
+    ]
+  }
+}

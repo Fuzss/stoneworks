@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "stoneworks:sulfur_tiles",
+  "result": {
+    "id": "stoneworks:cracked_sulfur_tiles"
+  }
+}

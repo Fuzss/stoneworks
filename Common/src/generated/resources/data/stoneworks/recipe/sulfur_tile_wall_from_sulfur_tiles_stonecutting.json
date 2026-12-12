@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:sulfur_tiles",
+  "result": {
+    "id": "stoneworks:sulfur_tile_wall"
+  }
+}

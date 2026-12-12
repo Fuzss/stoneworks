@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:cobbled_cinnabar",
+  "result": {
+    "id": "stoneworks:cobbled_cinnabar_wall"
+  }
+}

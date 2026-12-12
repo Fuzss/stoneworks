@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:soul_sandstone",
+  "result": {
+    "id": "stoneworks:soul_sandstone_wall"
+  }
+}

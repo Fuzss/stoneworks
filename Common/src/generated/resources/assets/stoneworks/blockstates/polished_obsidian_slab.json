@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/polished_obsidian_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/polished_obsidian"
+    },
+    "type=top": {
+      "model": "stoneworks:block/polished_obsidian_slab_top"
+    }
+  }
+}

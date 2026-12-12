@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:dripstone_pavers",
+  "result": {
+    "id": "stoneworks:dripstone_paver_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:soul_sandstone_shingles",
+  "result": {
+    "id": "stoneworks:soul_sandstone_shingle_stairs"
+  }
+}

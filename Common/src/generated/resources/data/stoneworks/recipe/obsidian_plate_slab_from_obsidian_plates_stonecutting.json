@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:obsidian_plates",
+  "result": {
+    "count": 2,
+    "id": "stoneworks:obsidian_plate_slab"
+  }
+}

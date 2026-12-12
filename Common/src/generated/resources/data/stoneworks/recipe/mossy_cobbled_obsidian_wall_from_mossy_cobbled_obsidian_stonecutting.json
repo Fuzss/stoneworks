@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:mossy_cobbled_obsidian",
+  "result": {
+    "id": "stoneworks:mossy_cobbled_obsidian_wall"
+  }
+}

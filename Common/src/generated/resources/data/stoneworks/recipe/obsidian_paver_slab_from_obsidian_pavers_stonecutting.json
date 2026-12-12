@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:obsidian_pavers",
+  "result": {
+    "count": 2,
+    "id": "stoneworks:obsidian_paver_slab"
+  }
+}

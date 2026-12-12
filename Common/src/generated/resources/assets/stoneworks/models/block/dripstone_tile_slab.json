@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "stoneworks:block/dripstone_tiles",
+    "side": "stoneworks:block/dripstone_tiles",
+    "top": "stoneworks:block/dripstone_tiles"
+  }
+}

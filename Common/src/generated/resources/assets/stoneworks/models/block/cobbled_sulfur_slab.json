@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "stoneworks:block/cobbled_sulfur",
+    "side": "stoneworks:block/cobbled_sulfur",
+    "top": "stoneworks:block/cobbled_sulfur"
+  }
+}

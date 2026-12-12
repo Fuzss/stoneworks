@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "stoneworks:block/cinnabar_tile_slab"
+    },
+    "type=double": {
+      "model": "stoneworks:block/cinnabar_tiles"
+    },
+    "type=top": {
+      "model": "stoneworks:block/cinnabar_tile_slab_top"
+    }
+  }
+}

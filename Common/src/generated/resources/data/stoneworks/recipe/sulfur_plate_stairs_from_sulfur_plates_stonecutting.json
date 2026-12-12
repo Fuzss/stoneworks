@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:sulfur_plates",
+  "result": {
+    "id": "stoneworks:sulfur_plate_stairs"
+  }
+}

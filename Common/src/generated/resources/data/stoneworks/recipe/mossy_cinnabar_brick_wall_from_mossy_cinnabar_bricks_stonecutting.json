@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "stoneworks:mossy_cinnabar_bricks",
+  "result": {
+    "id": "stoneworks:mossy_cinnabar_brick_wall"
+  }
+}

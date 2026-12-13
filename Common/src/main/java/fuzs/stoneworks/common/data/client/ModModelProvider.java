@@ -32,16 +32,15 @@ public class ModModelProvider extends AbstractModelProvider {
             .updateTextures((TextureMapping mapping) -> {
                 mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
             });
-    private static final TexturedModel CUT_SANDSTONE_COLUMN = TexturedModel.COLUMN.get(Blocks.SANDSTONE)
-            .updateTextures((TextureMapping mapping) -> {
-                mapping.put(TextureSlot.SIDE, ModelLocationHelper.getBlockTexture(Blocks.CUT_SANDSTONE));
-                mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
-            });
-    private static final TexturedModel CUT_RED_SANDSTONE_COLUMN = TexturedModel.COLUMN.get(Blocks.RED_SANDSTONE)
-            .updateTextures((TextureMapping mapping) -> {
-                mapping.put(TextureSlot.SIDE, ModelLocationHelper.getBlockTexture(Blocks.CUT_RED_SANDSTONE));
-                mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
-            });
+    private static final TexturedModel CUT_SANDSTONE_COLUMN = createSandstoneColumn(Blocks.CUT_SANDSTONE,
+            Blocks.SANDSTONE);
+    private static final TexturedModel CUT_RED_SANDSTONE_COLUMN = createSandstoneColumn(Blocks.CUT_RED_SANDSTONE,
+            Blocks.RED_SANDSTONE);
+    private static final TexturedModel SOUL_SANDSTONE = TexturedModel.TOP_BOTTOM_WITH_WALL.get(ModBlocks.SOUL_SANDSTONE.value());
+    private static final TexturedModel POLISHED_SOUL_SANDSTONE_COLUMN = createSandstoneColumn(ModBlockFamilies.SOUL_SANDSTONE.getBlock(
+            ModBlockVariants.POLISHED).value(), ModBlocks.SOUL_SANDSTONE.value());
+    private static final TexturedModel CHISELED_SOUL_SANDSTONE_COLUMN = createSandstoneColumn(ModBlockFamilies.SOUL_SANDSTONE.getBlock(
+            ModBlockVariants.CHISELED).value(), ModBlocks.SOUL_SANDSTONE.value());
     private static final Set<BlockSetFamily> CHISELED_MOTIF_FAMILIES = Set.of(ModBlockFamilies.DIORITE,
             ModBlockFamilies.CALCITE,
             ModBlockFamilies.PRISMARINE,
@@ -51,16 +50,28 @@ public class ModModelProvider extends AbstractModelProvider {
         super(context);
     }
 
+    private static TexturedModel createSandstoneColumn(Block block, Block baseBlock) {
+        return TexturedModel.COLUMN.get(baseBlock).updateTextures((TextureMapping mapping) -> {
+            mapping.put(TextureSlot.SIDE, ModelLocationHelper.getBlockTexture(block));
+            mapping.put(TextureSlot.WALL, mapping.get(TextureSlot.SIDE));
+        });
+    }
+
     @Override
     public void addBlockModels(BlockModelGenerators generators) {
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.BASALT, BASALT_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.QUARTZ_BLOCK, QUARTZ_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_SANDSTONE, CUT_SANDSTONE_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_RED_SANDSTONE, CUT_RED_SANDSTONE_COLUMN);
+        BlockModelGenerators.TEXTURED_MODELS.put(ModBlocks.SOUL_SANDSTONE.value(), SOUL_SANDSTONE);
+        BlockModelGenerators.TEXTURED_MODELS.put(ModBlockFamilies.SOUL_SANDSTONE.getBlock(ModBlockVariants.POLISHED)
+                .value(), POLISHED_SOUL_SANDSTONE_COLUMN);
+        BlockModelGenerators.TEXTURED_MODELS.put(ModBlockFamilies.SOUL_SANDSTONE.getBlock(ModBlockVariants.CHISELED)
+                .value(), CHISELED_SOUL_SANDSTONE_COLUMN);
         generators.createTrivialCube(ModBlocks.BLUE_NETHER_BRICK_TILES.value());
         generators.createTrivialCube(ModBlocks.RAW_PURPUR.value());
         generators.createTrivialCube(ModBlocks.RAW_DARK_PRISMARINE.value());
-        generators.createTrivialCube(ModBlocks.SOUL_SANDSTONE.value());
+        this.createTrivialCube(generators, ModBlocks.SOUL_SANDSTONE.value());
         for (BlockSetFamily family : ModBlockFamilies.getBaseFamilies()) {
             Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> variantProviders = this.getVariantProviders(
                     family);
@@ -68,8 +79,7 @@ public class ModModelProvider extends AbstractModelProvider {
                 Holder.Reference<Block> holder = family.getGeneratedBlockVariants().get(variant);
                 if (holder != null) {
                     Block block = holder.value();
-                    variantProviders.getOrDefault(variant, BlockModelGenerators::createTrivialCube)
-                            .accept(generators, block);
+                    variantProviders.getOrDefault(variant, this::createTrivialCube).accept(generators, block);
                 }
 
                 BlockSetFamily childFamily = ModBlockFamilies.getChildFamily(family, variant);
@@ -78,6 +88,17 @@ public class ModModelProvider extends AbstractModelProvider {
                 }
             }
         }
+    }
+
+    /**
+     * @see BlockModelGenerators#createTrivialCube(Block)
+     */
+    private void createTrivialCube(BlockModelGenerators generators, Block block) {
+        generators.createTrivialBlock(block, this::getTexturedModel);
+    }
+
+    private TexturedModel getTexturedModel(Block block) {
+        return BlockModelGenerators.TEXTURED_MODELS.getOrDefault(block, TexturedModel.CUBE.get(block));
     }
 
     private Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> getVariantProviders(BlockSetFamily family) {

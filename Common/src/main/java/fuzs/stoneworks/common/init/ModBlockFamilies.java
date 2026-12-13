@@ -13,7 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 
@@ -192,14 +195,19 @@ public final class ModBlockFamilies {
         Block vanillaSlab = null;
         Block vanillaWall = null;
         if (!generated) {
-            BlockFamily vanillaFamily = BlockFamilies.getFamily(mainBlock.value());
-            if (vanillaFamily != null) {
-                vanillaStairs = vanillaFamily.get(BlockFamily.Variant.STAIRS);
-                vanillaSlab = vanillaFamily.get(BlockFamily.Variant.SLAB);
-                vanillaWall = vanillaFamily.get(BlockFamily.Variant.WALL);
-            }
-            if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
-                vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
+            boolean modBlock = mainBlock.key().identifier().getNamespace().equals(Stoneworks.MOD_ID);
+            if (!modBlock) {
+                // TODO get rid of this; vanilla shape variants should be added manually
+                BlockFamily vanillaFamily = BlockFamilies.getFamily(mainBlock.value());
+                if (vanillaFamily != null) {
+                    vanillaStairs = vanillaFamily.get(BlockFamily.Variant.STAIRS);
+                    vanillaSlab = vanillaFamily.get(BlockFamily.Variant.SLAB);
+                    vanillaWall = vanillaFamily.get(BlockFamily.Variant.WALL);
+                }
+
+                if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
+                    vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
+                }
             }
         }
 
@@ -254,15 +262,17 @@ public final class ModBlockFamilies {
             }
 
             boolean generated = family.getGeneratedBlockVariants().containsKey(variant);
+            boolean modBlock = block.key().identifier().getNamespace().equals(Stoneworks.MOD_ID);
             BlockSetFamily childFamily = getChildFamily(family, variant);
             boolean generatedChild = childFamily != null && !childFamily.getGeneratedBlockVariants().isEmpty();
-            if (!generated && !generatedChild && !includeVanilla) {
+            if (!generated && !generatedChild && !includeVanilla && !modBlock) {
                 continue;
             }
 
-            if (generated || includeVanilla) {
+            if (generated || includeVanilla || modBlock) {
                 variantItems.add(block.value());
             }
+
             if (childFamily != null) {
                 Collection<Holder.Reference<Block>> childBlocks =
                         includeVanilla ? childFamily.getAllBlockVariants().values() :

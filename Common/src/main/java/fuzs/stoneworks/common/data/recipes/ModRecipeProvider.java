@@ -93,14 +93,15 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public void buildRecipes() {
-        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
-                .define('N', Items.NETHER_BRICK)
-                .define('W', Items.DYE.blue())
-                .pattern("NW")
-                .pattern("WN")
-                .unlockedBy(getHasName(Items.NETHER_BRICK), this.has(Items.NETHER_BRICK))
-                .save(this.output);
-        this.twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOUL_SANDSTONE.value(), Blocks.SOUL_SAND);
+        // TODO bring back these recipes
+//        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
+//                .define('N', Items.NETHER_BRICK)
+//                .define('W', Items.DYE.blue())
+//                .pattern("NW")
+//                .pattern("WN")
+//                .unlockedBy(getHasName(Items.NETHER_BRICK), this.has(Items.NETHER_BRICK))
+//                .save(this.output);
+//        this.twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOUL_SANDSTONE.value(), Blocks.SOUL_SAND);
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             Map<BlockSetVariant, FamilyRecipeProvider> craftingVariants = getCraftingVariants(family);
             Map<BlockSetVariant, FamilyRecipeProvider> smeltingVariants = getSmeltingVariants(family);

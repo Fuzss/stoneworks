@@ -11,12 +11,14 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
@@ -24,18 +26,17 @@ import java.util.Optional;
 public class ModRecipeProvider extends AbstractRecipeProvider {
     private static final Map<BlockSetVariant, FamilyRecipeProvider> CRAFTING_VARIANTS = ImmutableMap.of(ModBlockVariants.SHINGLES,
             (RecipeProvider recipeProvider, ItemLike result, ItemLike input, Optional<String> recipeGroupPrefix, Optional<String> recipeUnlockedBy) -> {
-                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input);
+                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input, null);
             },
             ModBlockVariants.PAVERS,
             (RecipeProvider recipeProvider, ItemLike result, ItemLike input, Optional<String> recipeGroupPrefix, Optional<String> recipeUnlockedBy) -> {
-                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input);
+                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input, null);
             },
             ModBlockVariants.PLATES,
             (RecipeProvider recipeProvider, ItemLike result, ItemLike input, Optional<String> recipeGroupPrefix, Optional<String> recipeUnlockedBy) -> {
-                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input);
+                ((ModRecipeProvider) recipeProvider).twoByTwo(result, input, null);
             });
     private static final Map<BlockSetVariant, FamilyRecipeProvider> STONECUTTING_VARIANTS = ImmutableMap.<BlockSetVariant, FamilyRecipeProvider>builder()
-            .put(ModBlockVariants.REGULAR, FamilyRecipeProvider.stonecutting())
             .put(ModBlockVariants.CHISELED, FamilyRecipeProvider.stonecutting())
             .put(ModBlockVariants.SHINGLES, FamilyRecipeProvider.stonecutting())
             .put(ModBlockVariants.PAVERS, FamilyRecipeProvider.stonecutting())
@@ -93,15 +94,23 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public void buildRecipes() {
-        // TODO bring back these recipes
-//        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
-//                .define('N', Items.NETHER_BRICK)
-//                .define('W', Items.DYE.blue())
-//                .pattern("NW")
-//                .pattern("WN")
-//                .unlockedBy(getHasName(Items.NETHER_BRICK), this.has(Items.NETHER_BRICK))
-//                .save(this.output);
-//        this.twoByTwoPacker(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SOUL_SANDSTONE.value(), Blocks.SOUL_SAND);
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
+                .define('N', Items.NETHER_BRICK)
+                .define('W', Items.DYE.blue())
+                .pattern("NW")
+                .pattern("WN")
+                .unlockedBy(getHasName(Items.NETHER_BRICK), this.has(Items.NETHER_BRICK))
+                .save(this.output);
+        this.twoByTwo(ModBlocks.RAW_PURPUR.value(),
+                Blocks.PURPUR_BLOCK,
+                getConversionRecipeName(ModBlocks.RAW_PURPUR.value(), Blocks.PURPUR_BLOCK));
+        this.twoByTwo(ModBlocks.RAW_DARK_PRISMARINE.value(),
+                Blocks.DARK_PRISMARINE,
+                getConversionRecipeName(ModBlocks.RAW_DARK_PRISMARINE.value(), Blocks.DARK_PRISMARINE));
+        this.twoByTwo(ModBlocks.SOUL_SANDSTONE.value(),
+                Blocks.SOUL_SAND,
+                1,
+                getConversionRecipeName(ModBlocks.SOUL_SANDSTONE.value(), Blocks.SOUL_SAND));
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             Map<BlockSetVariant, FamilyRecipeProvider> craftingVariants = getCraftingVariants(family);
             Map<BlockSetVariant, FamilyRecipeProvider> smeltingVariants = getSmeltingVariants(family);
@@ -109,16 +118,24 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
         });
     }
 
+    public final void twoByTwo(ItemLike result, ItemLike input, @Nullable String recipeId) {
+        this.twoByTwo(result, input, 4, recipeId);
+    }
+
     /**
      * @see net.minecraft.data.recipes.RecipeProvider#twoByTwoPacker(RecipeCategory, ItemLike, ItemLike)
      */
-    public final void twoByTwo(ItemLike result, ItemLike input) {
-        this.shaped(RecipeCategory.BUILDING_BLOCKS, result, 4)
+    public final void twoByTwo(ItemLike result, ItemLike input, int count, @Nullable String recipeId) {
+        ShapedRecipeBuilder builder = this.shaped(RecipeCategory.BUILDING_BLOCKS, result, count)
                 .define('#', input)
                 .pattern("##")
                 .pattern("##")
-                .unlockedBy(getHasName(input), this.has(input))
-                .save(this.output);
+                .unlockedBy(getHasName(input), this.has(input));
+        if (recipeId != null) {
+            builder.save(this.output, recipeId);
+        } else {
+            builder.save(this.output);
+        }
     }
 
     /**

@@ -13,17 +13,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.stream.Stream;
 
 public final class ModBlockFamilies {
     public static final BlockSetFamily.Writable STONE = stoneFamily(Blocks.STONE,
-            "stone").provideFor(ModBlockVariants.REGULAR, Blocks.STONE)
-            .provideFor(ModBlockVariants.COBBLED, Blocks.COBBLESTONE)
+            "stone").provideFor(ModBlockVariants.COBBLED, Blocks.COBBLESTONE)
             .provideFor(ModBlockVariants.MOSSY_COBBLED, Blocks.MOSSY_COBBLESTONE)
             .provideFor(ModBlockVariants.BRICKS, Blocks.STONE_BRICKS)
             .provideFor(ModBlockVariants.MOSSY_BRICKS, Blocks.MOSSY_STONE_BRICKS)
@@ -31,95 +27,83 @@ public final class ModBlockFamilies {
             .provideFor(ModBlockVariants.POLISHED, Blocks.SMOOTH_STONE)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_STONE_BRICKS);
     public static final BlockSetFamily.Writable ANDESITE = stoneFamily(Blocks.ANDESITE, "andesite").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.ANDESITE).provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_ANDESITE);
+            ModBlockVariants.POLISHED,
+            Blocks.POLISHED_ANDESITE);
     public static final BlockSetFamily.Writable GRANITE = stoneFamily(Blocks.GRANITE, "granite").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.GRANITE).provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_GRANITE);
+            ModBlockVariants.POLISHED,
+            Blocks.POLISHED_GRANITE);
     public static final BlockSetFamily.Writable DIORITE = stoneFamily(Blocks.DIORITE, "diorite").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.DIORITE).provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_DIORITE);
+            ModBlockVariants.POLISHED,
+            Blocks.POLISHED_DIORITE);
     public static final BlockSetFamily.Writable DEEPSLATE = stoneFamily(Blocks.DEEPSLATE, "deepslate").provideFor(
-                    ModBlockVariants.REGULAR,
-                    Blocks.DEEPSLATE)
-            .provideFor(ModBlockVariants.COBBLED, Blocks.COBBLED_DEEPSLATE)
+                    ModBlockVariants.COBBLED,
+                    Blocks.COBBLED_DEEPSLATE)
             .provideFor(ModBlockVariants.BRICKS, Blocks.DEEPSLATE_BRICKS)
             .provideFor(ModBlockVariants.CRACKED_BRICKS, Blocks.CRACKED_DEEPSLATE_BRICKS)
             .provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_DEEPSLATE)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_DEEPSLATE)
             .provideFor(ModBlockVariants.TILES, Blocks.DEEPSLATE_TILES)
             .provideFor(ModBlockVariants.CRACKED_TILES, Blocks.CRACKED_DEEPSLATE_TILES);
-    public static final BlockSetFamily.Writable CALCITE = stoneFamily(Blocks.CALCITE, "calcite").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.CALCITE);
+    public static final BlockSetFamily.Writable CALCITE = stoneFamily(Blocks.CALCITE, "calcite");
     public static final BlockSetFamily.Writable TUFF = stoneFamily(Blocks.TUFF,
-            "tuff").provideFor(ModBlockVariants.REGULAR, Blocks.TUFF)
-            .provideFor(ModBlockVariants.BRICKS, Blocks.TUFF_BRICKS)
+            "tuff").provideFor(ModBlockVariants.BRICKS, Blocks.TUFF_BRICKS)
             .provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_TUFF)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_TUFF);
     public static final BlockSetFamily.Writable BASALT = stoneFamily(Blocks.BASALT, "basalt").provideFor(
-                    ModBlockVariants.REGULAR,
-                    Blocks.BASALT)
-            .provideFor(ModBlockVariants.POLISHED, Blocks.SMOOTH_BASALT)
-            .provideFor(ModBlockVariants.PILLAR, Blocks.POLISHED_BASALT);
+            ModBlockVariants.POLISHED,
+            Blocks.SMOOTH_BASALT).provideFor(ModBlockVariants.PILLAR, Blocks.POLISHED_BASALT);
     public static final BlockSetFamily.Writable BLACKSTONE = stoneFamily(Blocks.BLACKSTONE, "blackstone").provideFor(
-                    ModBlockVariants.REGULAR,
-                    Blocks.BLACKSTONE)
-            .provideFor(ModBlockVariants.BRICKS, Blocks.POLISHED_BLACKSTONE_BRICKS)
+                    ModBlockVariants.BRICKS,
+                    Blocks.POLISHED_BLACKSTONE_BRICKS)
             .provideFor(ModBlockVariants.CRACKED_BRICKS, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS)
             .provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_BLACKSTONE)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_POLISHED_BLACKSTONE);
-    public static final BlockSetFamily.Writable NETHERRACK = stoneFamily(Blocks.NETHERRACK, "netherrack").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.NETHERRACK);
-    public static final BlockSetFamily.Writable NETHER_BRICK = stoneFamily(Blocks.NETHER_BRICKS,
-            "nether_brick").provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_NETHER_BRICKS)
-            .provideFor(ModBlockVariants.TILES, Blocks.NETHER_BRICKS)
+    public static final BlockSetFamily.Writable NETHERRACK = stoneFamily(Blocks.NETHERRACK, "netherrack");
+    public static final BlockSetFamily.Writable NETHER_BRICK = stoneFamily(Blocks.NETHER_BRICKS.builtInRegistryHolder(),
+            "nether_brick",
+            ModBlockVariants.TILES).provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_NETHER_BRICKS)
             .provideFor(ModBlockVariants.CRACKED_TILES, Blocks.CRACKED_NETHER_BRICKS);
-    public static final BlockSetFamily.Writable RED_NETHER_BRICK = stoneFamily(Blocks.RED_NETHER_BRICKS,
-            "red_nether_brick").provideFor(ModBlockVariants.TILES, Blocks.RED_NETHER_BRICKS);
+    public static final BlockSetFamily.Writable RED_NETHER_BRICK = stoneFamily(Blocks.RED_NETHER_BRICKS.builtInRegistryHolder(),
+            "red_nether_brick",
+            ModBlockVariants.TILES);
     public static final BlockSetFamily.Writable BLUE_NETHER_BRICK = stoneFamily(ModBlocks.BLUE_NETHER_BRICKS,
-            "blue_nether_brick").provideBlock(ModBlockVariants.TILES, ModBlocks.BLUE_NETHER_BRICKS);
+            "blue_nether_brick",
+            ModBlockVariants.TILES);
     public static final BlockSetFamily.Writable END_STONE = stoneFamily(Blocks.END_STONE, "end_stone").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.END_STONE).provideFor(ModBlockVariants.BRICKS, Blocks.END_STONE_BRICKS);
-    public static final BlockSetFamily.Writable PURPUR = stoneFamily(Blocks.PURPUR_BLOCK, "purpur").provideFor(
-            ModBlockVariants.PLATES,
-            Blocks.PURPUR_BLOCK).provideFor(ModBlockVariants.PILLAR, Blocks.PURPUR_PILLAR);
+            ModBlockVariants.BRICKS,
+            Blocks.END_STONE_BRICKS);
+    public static final BlockSetFamily.Writable PURPUR = stoneFamily(ModBlocks.RAW_PURPUR,
+            "purpur",
+            ModBlockVariants.REGULAR).provideFor(ModBlockVariants.PLATES, Blocks.PURPUR_BLOCK)
+            .provideFor(ModBlockVariants.PILLAR, Blocks.PURPUR_PILLAR);
     public static final BlockSetFamily.Writable PRISMARINE = stoneFamily(Blocks.PRISMARINE, "prismarine").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.PRISMARINE).provideFor(ModBlockVariants.SHINGLES, Blocks.PRISMARINE_BRICKS);
-    public static final BlockSetFamily.Writable DARK_PRISMARINE = stoneFamily(Blocks.DARK_PRISMARINE,
-            "dark_prismarine").provideFor(ModBlockVariants.PAVERS, Blocks.DARK_PRISMARINE);
+            ModBlockVariants.SHINGLES,
+            Blocks.PRISMARINE_BRICKS);
+    public static final BlockSetFamily.Writable DARK_PRISMARINE = stoneFamily(ModBlocks.RAW_DARK_PRISMARINE,
+            "dark_prismarine",
+            ModBlockVariants.REGULAR).provideFor(ModBlockVariants.PAVERS, Blocks.DARK_PRISMARINE);
     public static final BlockSetFamily.Writable SANDSTONE = stoneFamily(Blocks.SANDSTONE, "sandstone").provideFor(
-                    ModBlockVariants.REGULAR,
-                    Blocks.SANDSTONE)
-            .provideFor(ModBlockVariants.POLISHED, Blocks.CUT_SANDSTONE)
-            .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_SANDSTONE);
+            ModBlockVariants.POLISHED,
+            Blocks.CUT_SANDSTONE).provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_SANDSTONE);
     public static final BlockSetFamily.Writable RED_SANDSTONE = stoneFamily(Blocks.RED_SANDSTONE,
-            "red_sandstone").provideFor(ModBlockVariants.REGULAR, Blocks.RED_SANDSTONE)
-            .provideFor(ModBlockVariants.POLISHED, Blocks.CUT_RED_SANDSTONE)
+            "red_sandstone").provideFor(ModBlockVariants.POLISHED, Blocks.CUT_RED_SANDSTONE)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_RED_SANDSTONE);
     public static final BlockSetFamily.Writable SOUL_SANDSTONE = stoneFamily(ModBlocks.SOUL_SANDSTONE,
-            "soul_sandstone").provideBlock(ModBlockVariants.REGULAR, ModBlocks.SOUL_SANDSTONE);
+            "soul_sandstone",
+            ModBlockVariants.REGULAR);
     public static final BlockSetFamily.Writable QUARTZ = stoneFamily(Blocks.QUARTZ_BLOCK, "quartz").provideFor(
-                    ModBlockVariants.REGULAR,
-                    Blocks.QUARTZ_BLOCK)
-            .provideFor(ModBlockVariants.BRICKS, Blocks.QUARTZ_BRICKS)
+                    ModBlockVariants.BRICKS,
+                    Blocks.QUARTZ_BRICKS)
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_QUARTZ_BLOCK)
             .provideFor(ModBlockVariants.PILLAR, Blocks.QUARTZ_PILLAR);
-    public static final BlockSetFamily.Writable DRIPSTONE = stoneFamily(Blocks.DRIPSTONE_BLOCK, "dripstone").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.DRIPSTONE_BLOCK);
+    public static final BlockSetFamily.Writable DRIPSTONE = stoneFamily(Blocks.DRIPSTONE_BLOCK, "dripstone");
     public static final BlockSetFamily.Writable SULFUR = stoneFamily(Blocks.SULFUR, "sulfur").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.SULFUR).provideFor(ModBlockVariants.BRICKS, Blocks.SULFUR_BRICKS);
+            ModBlockVariants.BRICKS,
+            Blocks.SULFUR_BRICKS);
     public static final BlockSetFamily.Writable CINNABAR = stoneFamily(Blocks.CINNABAR, "cinnabar").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.CINNABAR).provideFor(ModBlockVariants.BRICKS, Blocks.CINNABAR_BRICKS);
-    public static final BlockSetFamily.Writable OBSIDIAN = stoneFamily(Blocks.OBSIDIAN, "obsidian").provideFor(
-            ModBlockVariants.REGULAR,
-            Blocks.OBSIDIAN);
+            ModBlockVariants.BRICKS,
+            Blocks.CINNABAR_BRICKS);
+    public static final BlockSetFamily.Writable OBSIDIAN = stoneFamily(Blocks.OBSIDIAN, "obsidian");
     private static final ImmutableMap<BlockSetFamily, Map<BlockSetVariant, BlockSetFamily>> ALL_FAMILIES;
 
     static {
@@ -162,12 +146,13 @@ public final class ModBlockFamilies {
     }
 
     private static BlockSetFamily.Writable stoneFamily(Block baseBlock, String baseName) {
-        return stoneFamily(baseBlock.builtInRegistryHolder(), baseName);
+        return stoneFamily(baseBlock.builtInRegistryHolder(), baseName, ModBlockVariants.REGULAR);
     }
 
-    private static BlockSetFamily.Writable stoneFamily(Holder.Reference<Block> baseBlock, String baseName) {
-        return BlockSetFamily.base(ModRegistry.REGISTRIES, baseBlock, baseName)
+    private static BlockSetFamily.Writable stoneFamily(Holder.Reference<Block> baseBlock, String baseName, @Nullable BlockSetVariant baseVariant) {
+        BlockSetFamily.Writable writable = BlockSetFamily.base(ModRegistry.REGISTRIES, baseBlock, baseName)
                 .configureBlockFamily(BlockFamily.Builder::generateStonecutterRecipe);
+        return baseVariant != null ? writable.provideBlock(baseVariant, baseBlock) : writable;
     }
 
     private static void setupFamily(BlockSetFamily.Writable family, List<BlockSetVariant> variants, BiConsumer<BlockSetFamily, Map<BlockSetVariant, BlockSetFamily>> registrar) {
@@ -190,7 +175,7 @@ public final class ModBlockFamilies {
         boolean generated = family.getGeneratedBlockVariants().containsKey(variant);
         String childName = generated ? ModBlockVariants.FAMILY_NAMES.get(variant).apply(family.getBaseName()) :
                 mainBlock.key().identifier().getPath();
-        BlockSetFamily.Writable childFamily = stoneFamily(mainBlock, childName);
+        BlockSetFamily.Writable childFamily = stoneFamily(mainBlock, childName, null);
         Block vanillaStairs = null;
         Block vanillaSlab = null;
         Block vanillaWall = null;
@@ -254,7 +239,7 @@ public final class ModBlockFamilies {
     }
 
     private static Stream<? extends ItemLike> getVariantItems(BlockSetFamily family, boolean includeVanilla) {
-        List<ItemLike> variantItems = new ArrayList<>();
+        Set<ItemLike> variantItems = new LinkedHashSet<>();
         for (BlockSetVariant variant : ModBlockVariants.VARIANTS) {
             Holder.Reference<Block> block = family.getBlock(variant);
             if (block == null) {

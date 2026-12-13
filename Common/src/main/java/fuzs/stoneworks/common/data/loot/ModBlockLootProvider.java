@@ -17,7 +17,6 @@ import java.util.function.BiConsumer;
 public class ModBlockLootProvider extends AbstractBlockLootSubProvider {
     public static final Map<BlockSetVariant, BiConsumer<AbstractBlockLootSubProvider, Block>> VARIANT_PROVIDERS = ImmutableMap.<BlockSetVariant, BiConsumer<AbstractBlockLootSubProvider, Block>>builder()
             .putAll(AbstractBlockLootSubProvider.VARIANT_PROVIDERS)
-            .put(ModBlockVariants.REGULAR, BlockLootSubProvider::dropSelf)
             .put(ModBlockVariants.MOSSY_COBBLED, BlockLootSubProvider::dropSelf)
             .put(ModBlockVariants.MOSSY_BRICKS, BlockLootSubProvider::dropSelf)
             .put(ModBlockVariants.CRACKED_BRICKS, BlockLootSubProvider::dropSelf)
@@ -34,8 +33,10 @@ public class ModBlockLootProvider extends AbstractBlockLootSubProvider {
 
     @Override
     public void generate() {
-        this.dropSelf(ModBlocks.SOUL_SANDSTONE.value());
         this.dropSelf(ModBlocks.BLUE_NETHER_BRICKS.value());
+        this.dropSelf(ModBlocks.RAW_PURPUR.value());
+        this.dropSelf(ModBlocks.RAW_DARK_PRISMARINE.value());
+        this.dropSelf(ModBlocks.SOUL_SANDSTONE.value());
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             this.generateFor(family, VARIANT_PROVIDERS);
         });

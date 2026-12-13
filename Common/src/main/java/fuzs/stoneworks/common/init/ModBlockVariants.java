@@ -14,8 +14,8 @@ import java.util.function.UnaryOperator;
 public final class ModBlockVariants {
     public static final BlockSetVariant REGULAR = new SimpleStandaloneVariant("regular") {
         @Override
-        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
-            return context.getName((String name) -> "raw_" + name, baseNameOverride);
+        public void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            throw new UnsupportedOperationException();
         }
     };
     public static final BlockSetVariant COBBLED = BlockSetVariant.COBBLED;
@@ -56,9 +56,7 @@ public final class ModBlockVariants {
     public static final BlockSetVariant SHINGLES = new SimpleStandaloneVariant("shingles");
     public static final BlockSetVariant PAVERS = new SimpleStandaloneVariant("pavers");
     public static final BlockSetVariant PLATES = new SimpleStandaloneVariant("plates");
-    public static final Map<BlockSetVariant, UnaryOperator<String>> FAMILY_NAMES = Map.of(REGULAR, (String name) -> {
-        return "raw_" + name;
-    }, COBBLED, (String name) -> {
+    public static final Map<BlockSetVariant, UnaryOperator<String>> FAMILY_NAMES = Map.of(COBBLED, (String name) -> {
         return "cobbled_" + name;
     }, MOSSY_COBBLED, (String name) -> {
         return "mossy_cobbled_" + name;

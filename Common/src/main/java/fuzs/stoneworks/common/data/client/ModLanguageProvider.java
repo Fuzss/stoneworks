@@ -21,8 +21,10 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
     @Override
     public void addTranslations() {
         this.addCreativeModeTab(ModRegistry.CREATIVE_MODE_TAB, Stoneworks.MOD_NAME);
-        this.addBlock(ModBlocks.SOUL_SANDSTONE, "Soul Sandstone");
         this.addBlock(ModBlocks.BLUE_NETHER_BRICKS, "Blue Nether Bricks");
+        this.addBlock(ModBlocks.RAW_PURPUR, "Raw Purpur");
+        this.addBlock(ModBlocks.RAW_DARK_PRISMARINE, "Raw Dark Prismarine");
+        this.addBlock(ModBlocks.SOUL_SANDSTONE, "Soul Sandstone");
         ModBlockFamilies.getAllFamilies().flatMap((BlockSetFamily family) -> {
             return family.getGeneratedBlockVariants().values().stream();
         }).forEach((Holder.Reference<Block> holder) -> {

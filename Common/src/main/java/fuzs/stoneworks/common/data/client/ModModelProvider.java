@@ -57,8 +57,10 @@ public class ModModelProvider extends AbstractModelProvider {
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.QUARTZ_BLOCK, QUARTZ_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_SANDSTONE, CUT_SANDSTONE_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_RED_SANDSTONE, CUT_RED_SANDSTONE_COLUMN);
-        generators.createTrivialCube(ModBlocks.SOUL_SANDSTONE.value());
         generators.createTrivialCube(ModBlocks.BLUE_NETHER_BRICKS.value());
+        generators.createTrivialCube(ModBlocks.RAW_PURPUR.value());
+        generators.createTrivialCube(ModBlocks.RAW_DARK_PRISMARINE.value());
+        generators.createTrivialCube(ModBlocks.SOUL_SANDSTONE.value());
         for (BlockSetFamily family : ModBlockFamilies.getBaseFamilies()) {
             Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> variantProviders = this.getVariantProviders(
                     family);

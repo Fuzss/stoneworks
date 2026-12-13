@@ -19,7 +19,11 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BLUE_NETHER_BRICKS, ModBlocks.SOUL_SANDSTONE);
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.BLUE_NETHER_BRICKS,
+                        ModBlocks.RAW_PURPUR,
+                        ModBlocks.RAW_DARK_PRISMARINE,
+                        ModBlocks.SOUL_SANDSTONE);
         ModBlockFamilies.getAllFamilies().forEach((BlockSetFamily family) -> {
             family.getGeneratedBlockVariants().values().forEach((Holder.Reference<Block> holder) -> {
                 this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(holder);

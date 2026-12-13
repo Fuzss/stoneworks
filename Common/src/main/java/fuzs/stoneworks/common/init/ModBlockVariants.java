@@ -3,8 +3,6 @@ package fuzs.stoneworks.common.init;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
 import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
 import fuzs.puzzleslib.common.api.init.v3.family.StandaloneBlockSetVariant;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jspecify.annotations.Nullable;
 
@@ -14,38 +12,50 @@ import java.util.Set;
 import java.util.function.UnaryOperator;
 
 public final class ModBlockVariants {
-    public static final BlockSetVariant REGULAR = new SimpleStoneVariant("regular", (String name) -> {
-        return "raw_" + name;
-    });
+    public static final BlockSetVariant REGULAR = new SimpleStandaloneVariant("regular") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getName((String name) -> "raw_" + name, baseNameOverride);
+        }
+    };
     public static final BlockSetVariant COBBLED = BlockSetVariant.COBBLED;
-    public static final BlockSetVariant MOSSY_COBBLED = new SimpleStoneVariant("mossy_cobbled", (String name) -> {
-        return "mossy_cobbled_" + name;
-    });
+    public static final BlockSetVariant MOSSY_COBBLED = new SimpleStandaloneVariant("mossy_cobbled") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getNameWithPrefix(this.getSerializedName(), baseNameOverride);
+        }
+    };
     public static final BlockSetVariant BRICKS = BlockSetVariant.BRICKS;
-    public static final BlockSetVariant MOSSY_BRICKS = new SimpleStoneVariant("mossy_bricks", (String name) -> {
-        return "mossy_" + name + "_bricks";
-    });
-    public static final BlockSetVariant CRACKED_BRICKS = new SimpleStoneVariant("cracked_bricks", (String name) -> {
-        return "cracked_" + name + "_bricks";
-    });
+    public static final BlockSetVariant MOSSY_BRICKS = new SimpleStandaloneVariant("mossy_bricks") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getName((String name) -> "mossy_" + name + "_bricks", baseNameOverride);
+        }
+    };
+    public static final BlockSetVariant CRACKED_BRICKS = new SimpleStandaloneVariant("cracked_bricks") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getName((String name) -> "cracked_" + name + "_bricks", baseNameOverride);
+        }
+    };
     public static final BlockSetVariant POLISHED = BlockSetVariant.POLISHED;
-    public static final BlockSetVariant CHISELED = new SimpleStoneVariant("chiseled", (String name) -> {
-        return "chiseled_" + name;
-    });
+    public static final BlockSetVariant CHISELED = new SimpleStandaloneVariant("chiseled") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getNameWithPrefix(this.getSerializedName(), baseNameOverride);
+        }
+    };
     public static final BlockSetVariant TILES = BlockSetVariant.TILES;
-    public static final BlockSetVariant CRACKED_TILES = new SimpleStoneVariant("cracked_tiles", (String name) -> {
-        return "cracked_" + name + "_tiles";
-    });
+    public static final BlockSetVariant CRACKED_TILES = new SimpleStandaloneVariant("cracked_tiles") {
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getName((String name) -> "cracked_" + name + "_tiles", baseNameOverride);
+        }
+    };
     public static final BlockSetVariant PILLAR = BlockSetVariant.PILLAR;
-    public static final BlockSetVariant SHINGLES = new SimpleStoneVariant("shingles", (String name) -> {
-        return name + "_shingles";
-    });
-    public static final BlockSetVariant PAVERS = new SimpleStoneVariant("pavers", (String name) -> {
-        return name + "_pavers";
-    });
-    public static final BlockSetVariant PLATES = new SimpleStoneVariant("plates", (String name) -> {
-        return name + "_plates";
-    });
+    public static final BlockSetVariant SHINGLES = new SimpleStandaloneVariant("shingles");
+    public static final BlockSetVariant PAVERS = new SimpleStandaloneVariant("pavers");
+    public static final BlockSetVariant PLATES = new SimpleStandaloneVariant("plates");
     public static final Map<BlockSetVariant, UnaryOperator<String>> FAMILY_NAMES = Map.of(REGULAR, (String name) -> {
         return "raw_" + name;
     }, COBBLED, (String name) -> {
@@ -110,23 +120,19 @@ public final class ModBlockVariants {
         // NO-OP
     }
 
-    // TODO do we even still need this?
-    private static class SimpleStoneVariant extends StandaloneBlockSetVariant {
-        private final UnaryOperator<String> name;
+    private static class SimpleStandaloneVariant extends StandaloneBlockSetVariant {
 
-        public SimpleStoneVariant(String name, UnaryOperator<String> nameFunction) {
+        public SimpleStandaloneVariant(String name) {
             super(name);
-            this.name = nameFunction;
         }
 
         @Override
         public void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
-            Holder.Reference<Block> block = context.getRegistries()
-                    .registerBlock(context.getName(this.name, baseNameOverride), () -> {
+            context.registerBlock(this,
+                    context.getRegistries().registerBlock(this.getName(context, baseNameOverride), () -> {
                         return BlockBehaviour.Properties.ofFullCopy(context.getBaseBlock().value());
-                    });
-            context.registerBlock(this, block);
-            context.registerItem(this, context.getRegistries().registerBlockItem(block));
+                    }));
+            context.registerItem(this, context.getRegistries().registerBlockItem(context.getBlock(this)));
         }
     }
 }

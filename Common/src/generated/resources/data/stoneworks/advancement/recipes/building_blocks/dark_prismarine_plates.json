@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dark_prismarine": {
+    "has_raw_dark_prismarine": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:dark_prismarine"
+            "items": "stoneworks:raw_dark_prismarine"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dark_prismarine"
+      "has_raw_dark_prismarine"
     ]
   ],
   "rewards": {

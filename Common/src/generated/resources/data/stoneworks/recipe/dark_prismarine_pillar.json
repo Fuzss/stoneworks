@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "minecraft:dark_prismarine"
+    "#": "stoneworks:raw_dark_prismarine"
   },
   "pattern": [
     "#",

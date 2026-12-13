@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_purpur_slab": {
+    "has_raw_purpur_slab": {
       "conditions": {
         "items": [
           {
-            "items": "stoneworks:purpur_slab"
+            "items": "stoneworks:raw_purpur_slab"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_purpur_slab"
+      "has_raw_purpur_slab"
     ]
   ],
   "rewards": {

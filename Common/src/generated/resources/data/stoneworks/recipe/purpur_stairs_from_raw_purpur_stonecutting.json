@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "stoneworks:raw_purpur",
-  "result": {
-    "id": "stoneworks:purpur_stairs"
-  }
-}

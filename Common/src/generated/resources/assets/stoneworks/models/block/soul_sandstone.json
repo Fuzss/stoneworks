@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "stoneworks:block/soul_sandstone"
+    "bottom": "stoneworks:block/soul_sandstone_bottom",
+    "side": "stoneworks:block/soul_sandstone",
+    "top": "stoneworks:block/soul_sandstone_top"
   }
 }

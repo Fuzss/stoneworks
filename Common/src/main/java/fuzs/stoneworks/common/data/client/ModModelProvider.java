@@ -53,14 +53,12 @@ public class ModModelProvider extends AbstractModelProvider {
 
     @Override
     public void addBlockModels(BlockModelGenerators generators) {
-        // TODO check model generation
-//        generators.createTrivialCube();
-        this.createCube(generators, ModBlocks.SOUL_SANDSTONE.value());
-        this.createCube(generators, ModBlocks.BLUE_NETHER_BRICKS.value());
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.BASALT, BASALT_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.QUARTZ_BLOCK, QUARTZ_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_SANDSTONE, CUT_SANDSTONE_COLUMN);
         BlockModelGenerators.TEXTURED_MODELS.put(Blocks.CUT_RED_SANDSTONE, CUT_RED_SANDSTONE_COLUMN);
+        generators.createTrivialCube(ModBlocks.SOUL_SANDSTONE.value());
+        generators.createTrivialCube(ModBlocks.BLUE_NETHER_BRICKS.value());
         for (BlockSetFamily family : ModBlockFamilies.getBaseFamilies()) {
             Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> variantProviders = this.getVariantProviders(
                     family);
@@ -68,7 +66,8 @@ public class ModModelProvider extends AbstractModelProvider {
                 Holder.Reference<Block> holder = family.getGeneratedBlockVariants().get(variant);
                 if (holder != null) {
                     Block block = holder.value();
-                    variantProviders.getOrDefault(variant, this::createCube).accept(generators, block);
+                    variantProviders.getOrDefault(variant, BlockModelGenerators::createTrivialCube)
+                            .accept(generators, block);
                 }
 
                 BlockSetFamily childFamily = ModBlockFamilies.getChildFamily(family, variant);
@@ -81,7 +80,7 @@ public class ModModelProvider extends AbstractModelProvider {
 
     private Map<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> getVariantProviders(BlockSetFamily family) {
         ImmutableMap.Builder<BlockSetVariant, BiConsumer<BlockModelGenerators, Block>> builder = ImmutableMap.builder();
-        builder.put(ModBlockVariants.PILLAR, this::createPillar);
+        builder.put(ModBlockVariants.PILLAR, this::createRotatedPillar);
         if (CHISELED_MOTIF_FAMILIES.contains(family)) {
             Block polishedBlock = Objects.requireNonNull(family.getBlock(ModBlockVariants.POLISHED),
                     "polished block is null").value();
@@ -93,19 +92,15 @@ public class ModModelProvider extends AbstractModelProvider {
         return builder.build();
     }
 
-    public final void createPillar(BlockModelGenerators generators, Block block) {
+    public final void createRotatedPillar(BlockModelGenerators generators, Block block) {
         generators.createRotatedPillarWithHorizontalVariant(block,
                 TexturedModel.COLUMN,
                 TexturedModel.COLUMN_HORIZONTAL);
     }
 
-    private void createChiseled(BlockModelGenerators generators, Block block, Block polishedBlock) {
+    public final void createChiseled(BlockModelGenerators generators, Block block, Block polishedBlock) {
         TextureMapping textureMapping = TextureMapping.column(ModelLocationHelper.getBlockTexture(block),
                 ModelLocationHelper.getBlockTexture(polishedBlock));
         generators.new BlockFamilyProvider(textureMapping).fullBlock(block, ModelTemplates.CUBE_COLUMN);
-    }
-
-    private void createCube(BlockModelGenerators generators, Block block) {
-        generators.new BlockFamilyProvider(TextureMapping.cube(block)).fullBlock(block, ModelTemplates.CUBE_ALL);
     }
 }

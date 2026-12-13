@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "stoneworks:raw_purpur_slab"
+    "#": "stoneworks:purpur_slab"
   },
   "pattern": [
     "#",

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dripstone_block_slab": {
+    "has_dripstone_slab": {
       "conditions": {
         "items": [
           {
-            "items": "stoneworks:dripstone_block_slab"
+            "items": "stoneworks:dripstone_slab"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dripstone_block_slab"
+      "has_dripstone_slab"
     ]
   ],
   "rewards": {

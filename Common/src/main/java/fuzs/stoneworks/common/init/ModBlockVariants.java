@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.UnaryOperator;
+import java.util.stream.Stream;
 
 public final class ModBlockVariants {
     public static final BlockSetVariant REGULAR = new SimpleStandaloneVariant("regular") {
@@ -21,6 +22,17 @@ public final class ModBlockVariants {
         @Override
         public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
             return context.getName(UnaryOperator.identity(), baseNameOverride);
+        }
+    };
+    public static final BlockSetVariant RAW_REGULAR = new SimpleStandaloneVariant("regular") {
+        @Override
+        public void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getNameWithPrefix("raw", baseNameOverride);
         }
     };
     public static final BlockSetVariant COBBLED = BlockSetVariant.COBBLED;
@@ -99,20 +111,10 @@ public final class ModBlockVariants {
             SHINGLES,
             PAVERS,
             PLATES);
-    public static final List<BlockSetVariant> NETHERRACK_VARIANTS = List.of(REGULAR,
-            COBBLED,
-            MOSSY_COBBLED,
-            BRICKS,
-            MOSSY_BRICKS,
-            CRACKED_BRICKS,
-            POLISHED);
-    public static final List<BlockSetVariant> NETHER_BRICK_VARIANTS = List.of(CHISELED,
-            TILES,
-            CRACKED_TILES,
-            PILLAR,
-            SHINGLES,
-            PAVERS,
-            PLATES);
+    public static final List<BlockSetVariant> RAW_VARIANTS = Stream.concat(Stream.of(RAW_REGULAR),
+            VARIANTS.subList(1, VARIANTS.size()).stream()).toList();
+    public static final List<BlockSetVariant> NETHERRACK_VARIANTS = List.copyOf(VARIANTS.subList(0, 7));
+    public static final List<BlockSetVariant> NETHER_BRICK_VARIANTS = List.copyOf(VARIANTS.subList(7, VARIANTS.size()));
     public static final Set<BlockSetVariant> PROVIDES_SHAPE_BLOCKS = Set.of(REGULAR,
             COBBLED,
             MOSSY_COBBLED,

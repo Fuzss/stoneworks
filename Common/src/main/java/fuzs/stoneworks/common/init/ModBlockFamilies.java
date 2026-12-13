@@ -125,9 +125,9 @@ public final class ModBlockFamilies {
         setupFamily(RED_NETHER_BRICK, ModBlockVariants.NETHER_BRICK_VARIANTS, registrar);
         setupFamily(BLUE_NETHER_BRICK, ModBlockVariants.NETHER_BRICK_VARIANTS, registrar);
         setupFamily(END_STONE, ModBlockVariants.VARIANTS, registrar);
-        setupFamily(PURPUR, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(PURPUR, ModBlockVariants.RAW_VARIANTS, registrar);
         setupFamily(PRISMARINE, ModBlockVariants.VARIANTS, registrar);
-        setupFamily(DARK_PRISMARINE, ModBlockVariants.VARIANTS, registrar);
+        setupFamily(DARK_PRISMARINE, ModBlockVariants.RAW_VARIANTS, registrar);
         setupFamily(SANDSTONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(RED_SANDSTONE, ModBlockVariants.VARIANTS, registrar);
         setupFamily(SOUL_SANDSTONE, ModBlockVariants.VARIANTS, registrar);

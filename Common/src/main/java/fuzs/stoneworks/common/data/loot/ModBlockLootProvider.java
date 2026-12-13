@@ -33,7 +33,7 @@ public class ModBlockLootProvider extends AbstractBlockLootSubProvider {
 
     @Override
     public void generate() {
-        this.dropSelf(ModBlocks.BLUE_NETHER_BRICKS.value());
+        this.dropSelf(ModBlocks.BLUE_NETHER_BRICK_TILES.value());
         this.dropSelf(ModBlocks.RAW_PURPUR.value());
         this.dropSelf(ModBlocks.RAW_DARK_PRISMARINE.value());
         this.dropSelf(ModBlocks.SOUL_SANDSTONE.value());

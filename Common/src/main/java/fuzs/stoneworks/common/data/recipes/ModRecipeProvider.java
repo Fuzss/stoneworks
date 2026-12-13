@@ -94,7 +94,7 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public void buildRecipes() {
-        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICKS.value(), 1)
+        this.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLUE_NETHER_BRICK_TILES.value(), 1)
                 .define('N', Items.NETHER_BRICK)
                 .define('W', Items.DYE.blue())
                 .pattern("NW")

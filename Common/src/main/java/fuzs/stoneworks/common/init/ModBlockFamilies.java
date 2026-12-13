@@ -8,6 +8,7 @@ import fuzs.stoneworks.common.config.CommonConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -15,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.BiConsumer;
+import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 public final class ModBlockFamilies {
@@ -66,7 +68,7 @@ public final class ModBlockFamilies {
     public static final BlockSetFamily.Writable RED_NETHER_BRICK = stoneFamily(Blocks.RED_NETHER_BRICKS.builtInRegistryHolder(),
             "red_nether_brick",
             ModBlockVariants.TILES);
-    public static final BlockSetFamily.Writable BLUE_NETHER_BRICK = stoneFamily(ModBlocks.BLUE_NETHER_BRICKS,
+    public static final BlockSetFamily.Writable BLUE_NETHER_BRICK = stoneFamily(ModBlocks.BLUE_NETHER_BRICK_TILES,
             "blue_nether_brick",
             ModBlockVariants.TILES);
     public static final BlockSetFamily.Writable END_STONE = stoneFamily(Blocks.END_STONE, "end_stone").provideFor(
@@ -173,26 +175,25 @@ public final class ModBlockFamilies {
     private static BlockSetFamily createChildFamily(BlockSetFamily family, BlockSetVariant variant) {
         Holder.Reference<Block> mainBlock = family.getBlock(variant);
         boolean generated = family.getGeneratedBlockVariants().containsKey(variant);
-        String childName = generated ? ModBlockVariants.FAMILY_NAMES.get(variant).apply(family.getBaseName()) :
-                mainBlock.key().identifier().getPath();
-        BlockSetFamily.Writable childFamily = stoneFamily(mainBlock, childName, null);
+        boolean provideVanilla = mainBlock.key().identifier().getNamespace().equals(Identifier.DEFAULT_NAMESPACE);
+        BlockSetFamily.Context context = (BlockSetFamily.Context) family;
+        UnaryOperator<String> familyNameGetter = ModBlockVariants.CHILD_FAMILY_NAMES.get(variant);
+        String childFamilyName =
+                familyNameGetter != null ? context.getName(familyNameGetter, null) : variant.getName(context);
+        BlockSetFamily.Writable childFamily = stoneFamily(mainBlock, childFamilyName, null);
         Block vanillaStairs = null;
         Block vanillaSlab = null;
         Block vanillaWall = null;
-        if (!generated) {
-            boolean modBlock = mainBlock.key().identifier().getNamespace().equals(Stoneworks.MOD_ID);
-            if (!modBlock) {
-                // TODO get rid of this; vanilla shape variants should be added manually
-                BlockFamily vanillaFamily = BlockFamilies.getFamily(mainBlock.value());
-                if (vanillaFamily != null) {
-                    vanillaStairs = vanillaFamily.get(BlockFamily.Variant.STAIRS);
-                    vanillaSlab = vanillaFamily.get(BlockFamily.Variant.SLAB);
-                    vanillaWall = vanillaFamily.get(BlockFamily.Variant.WALL);
-                }
+        if (!generated && provideVanilla) {
+            BlockFamily vanillaFamily = BlockFamilies.getFamily(mainBlock.value());
+            if (vanillaFamily != null) {
+                vanillaStairs = vanillaFamily.get(BlockFamily.Variant.STAIRS);
+                vanillaSlab = vanillaFamily.get(BlockFamily.Variant.SLAB);
+                vanillaWall = vanillaFamily.get(BlockFamily.Variant.WALL);
+            }
 
-                if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
-                    vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
-                }
+            if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
+                vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
             }
         }
 
@@ -232,7 +233,7 @@ public final class ModBlockFamilies {
 
     public static Stream<? extends ItemLike> getSortedVariantItems() {
         boolean includeVanilla = Stoneworks.CONFIG.getHolder(CommonConfig.class).isAvailable() && Stoneworks.CONFIG.get(
-                CommonConfig.class).vanillaVariantsInCreativeTab;
+                CommonConfig.class).creativeTabHasAllVariants;
         return getBaseFamilies().stream().flatMap((BlockSetFamily family) -> {
             return getVariantItems(family, includeVanilla);
         });
@@ -246,15 +247,13 @@ public final class ModBlockFamilies {
                 continue;
             }
 
-            boolean generated = family.getGeneratedBlockVariants().containsKey(variant);
-            boolean modBlock = block.key().identifier().getNamespace().equals(Stoneworks.MOD_ID);
+            boolean generated = block.key().identifier().getNamespace().equals(Stoneworks.MOD_ID);
             BlockSetFamily childFamily = getChildFamily(family, variant);
-            boolean generatedChild = childFamily != null && !childFamily.getGeneratedBlockVariants().isEmpty();
-            if (!generated && !generatedChild && !includeVanilla && !modBlock) {
+            if (!generated && childFamily == null && !includeVanilla) {
                 continue;
             }
 
-            if (generated || includeVanilla || modBlock) {
+            if (generated || includeVanilla) {
                 variantItems.add(block.value());
             }
 

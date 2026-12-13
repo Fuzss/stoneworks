@@ -17,6 +17,11 @@ public final class ModBlockVariants {
         public void generateFor(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
             throw new UnsupportedOperationException();
         }
+
+        @Override
+        public String getName(BlockSetFamily.Context context, @Nullable String baseNameOverride) {
+            return context.getName(UnaryOperator.identity(), baseNameOverride);
+        }
     };
     public static final BlockSetVariant COBBLED = BlockSetVariant.COBBLED;
     public static final BlockSetVariant MOSSY_COBBLED = new SimpleStandaloneVariant("mossy_cobbled") {
@@ -56,25 +61,30 @@ public final class ModBlockVariants {
     public static final BlockSetVariant SHINGLES = new SimpleStandaloneVariant("shingles");
     public static final BlockSetVariant PAVERS = new SimpleStandaloneVariant("pavers");
     public static final BlockSetVariant PLATES = new SimpleStandaloneVariant("plates");
-    public static final Map<BlockSetVariant, UnaryOperator<String>> FAMILY_NAMES = Map.of(COBBLED, (String name) -> {
-        return "cobbled_" + name;
-    }, MOSSY_COBBLED, (String name) -> {
-        return "mossy_cobbled_" + name;
-    }, BRICKS, (String name) -> {
-        return name + "_brick";
-    }, MOSSY_BRICKS, (String name) -> {
-        return "mossy_" + name + "_brick";
-    }, POLISHED, (String name) -> {
-        return "polished_" + name;
-    }, TILES, (String name) -> {
-        return name + "_tile";
-    }, SHINGLES, (String name) -> {
-        return name + "_shingle";
-    }, PAVERS, (String name) -> {
-        return name + "_paver";
-    }, PLATES, (String name) -> {
-        return name + "_plate";
-    });
+    public static final Map<BlockSetVariant, UnaryOperator<String>> CHILD_FAMILY_NAMES = Map.of(BRICKS,
+            (String name) -> {
+                return name + "_brick";
+            },
+            MOSSY_BRICKS,
+            (String name) -> {
+                return "mossy_" + name + "_brick";
+            },
+            TILES,
+            (String name) -> {
+                return name + "_tile";
+            },
+            SHINGLES,
+            (String name) -> {
+                return name + "_shingle";
+            },
+            PAVERS,
+            (String name) -> {
+                return name + "_paver";
+            },
+            PLATES,
+            (String name) -> {
+                return name + "_plate";
+            });
     public static final List<BlockSetVariant> VARIANTS = List.of(REGULAR,
             COBBLED,
             MOSSY_COBBLED,

@@ -20,7 +20,7 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
     @Override
     public void addTags(HolderLookup.Provider provider) {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(ModBlocks.BLUE_NETHER_BRICKS,
+                .add(ModBlocks.BLUE_NETHER_BRICK_TILES,
                         ModBlocks.RAW_PURPUR,
                         ModBlocks.RAW_DARK_PRISMARINE,
                         ModBlocks.SOUL_SANDSTONE);

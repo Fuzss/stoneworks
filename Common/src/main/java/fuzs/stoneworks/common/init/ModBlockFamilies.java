@@ -1,8 +1,8 @@
 package fuzs.stoneworks.common.init;
 
 import com.google.common.collect.ImmutableMap;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
 import fuzs.stoneworks.common.Stoneworks;
 import fuzs.stoneworks.common.config.CommonConfig;
 import net.minecraft.core.Holder;
@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -46,7 +47,11 @@ public final class ModBlockFamilies {
             .provideFor(ModBlockVariants.CHISELED, Blocks.CHISELED_DEEPSLATE)
             .provideFor(ModBlockVariants.TILES, Blocks.DEEPSLATE_TILES)
             .provideFor(ModBlockVariants.CRACKED_TILES, Blocks.CRACKED_DEEPSLATE_TILES);
-    public static final BlockSetFamily.Writable CALCITE = stoneFamily(Blocks.CALCITE, "calcite");
+    public static final BlockSetFamily.Writable CALCITE = stoneFamily(Blocks.CALCITE, "calcite").provideFor(
+                    ModBlockVariants.BRICKS,
+                    Blocks.POLISHED_CALCITE_BRICKS)
+            .provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_CALCITE)
+            .provideFor(ModBlockVariants.PILLAR, Blocks.CALCITE_PILLAR);
     public static final BlockSetFamily.Writable TUFF = stoneFamily(Blocks.TUFF,
             "tuff").provideFor(ModBlockVariants.BRICKS, Blocks.TUFF_BRICKS)
             .provideFor(ModBlockVariants.POLISHED, Blocks.POLISHED_TUFF)
@@ -152,8 +157,10 @@ public final class ModBlockFamilies {
     }
 
     private static BlockSetFamily.Writable stoneFamily(Holder.Reference<Block> baseBlock, String baseName, @Nullable BlockSetVariant baseVariant) {
-        BlockSetFamily.Writable writable = BlockSetFamily.base(ModRegistry.REGISTRIES, baseBlock, baseName)
-                .configureBlockFamily(BlockFamily.Builder::generateStonecutterRecipe);
+        BlockSetFamily.Writable writable = BlockSetFamily.base(ModRegistry.REGISTRIES,
+                baseBlock,
+                baseName,
+                BlockSetType.STONE).configureBlockFamily(BlockFamily.Builder::generateStonecutterRecipe);
         return baseVariant != null ? writable.provideBlock(baseVariant, baseBlock) : writable;
     }
 
@@ -194,6 +201,10 @@ public final class ModBlockFamilies {
 
             if (vanillaSlab == null && mainBlock.value() == Blocks.SMOOTH_STONE) {
                 vanillaSlab = Blocks.SMOOTH_STONE_SLAB;
+            }
+
+            if (vanillaSlab == null && mainBlock.value() == Blocks.POLISHED_CALCITE) {
+                vanillaSlab = Blocks.POLISHED_CALCITE_SLAB;
             }
         }
 

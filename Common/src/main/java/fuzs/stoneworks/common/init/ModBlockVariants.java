@@ -1,8 +1,8 @@
 package fuzs.stoneworks.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetVariant;
-import fuzs.puzzleslib.common.api.init.v3.family.StandaloneBlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetVariant;
+import fuzs.puzzleslib.common.api.init.v4.family.StandaloneBlockSetVariant;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.jspecify.annotations.Nullable;
 

@@ -2,7 +2,7 @@ package fuzs.stoneworks.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.puzzleslib.common.api.init.v3.family.BlockSetFamily;
+import fuzs.puzzleslib.common.api.init.v4.family.BlockSetFamily;
 import fuzs.stoneworks.common.init.ModBlockFamilies;
 import fuzs.stoneworks.common.init.ModBlocks;
 import net.minecraft.core.Holder;

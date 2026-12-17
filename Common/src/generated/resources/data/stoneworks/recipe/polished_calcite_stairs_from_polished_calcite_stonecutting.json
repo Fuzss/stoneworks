@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "stoneworks:polished_calcite",
-  "result": {
-    "id": "stoneworks:polished_calcite_stairs"
-  }
-}

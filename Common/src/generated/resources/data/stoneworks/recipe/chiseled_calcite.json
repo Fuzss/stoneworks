@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "stoneworks:calcite_slab"
+    "#": "minecraft:calcite_slab"
   },
   "pattern": [
     "#",

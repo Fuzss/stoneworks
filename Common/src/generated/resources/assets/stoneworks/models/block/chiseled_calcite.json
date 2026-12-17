@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "stoneworks:block/polished_calcite",
+    "end": "minecraft:block/polished_calcite",
     "side": "stoneworks:block/chiseled_calcite"
   }
 }

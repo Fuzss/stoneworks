@@ -1,7 +1,7 @@
 {
-  "stoneworks.configuration.creative_tab_has_all_variants": "Creative Tab Has All Variants",
-  "stoneworks.configuration.creative_tab_has_all_variants.button": "Edit",
-  "stoneworks.configuration.creative_tab_has_all_variants.tooltip": "§eAdd vanilla stone block variants to the creative tab for this mod.§r\n§6Default Value: true§r\n§eRequires Restart: World§r",
+  "stoneworks.configuration.option.stoneworks.common.toml.creative_tab_has_all_variants": "Creative Tab Has All Variants",
+  "stoneworks.configuration.option.stoneworks.common.toml.creative_tab_has_all_variants.button": "Edit",
+  "stoneworks.configuration.option.stoneworks.common.toml.creative_tab_has_all_variants.tooltip": "§eAdd vanilla stone block variants to the creative tab for this mod.§r\n§6Default Value: true§r\n§eRequires Restart: World§r",
   "stoneworks.configuration.section.stoneworks.common.toml": "%s Common Settings",
   "stoneworks.configuration.section.stoneworks.common.toml.title": "%s Common Configuration",
   "stoneworks.configuration.title": "%s Configuration"
